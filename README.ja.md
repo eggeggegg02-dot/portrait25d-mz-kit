@@ -3,7 +3,7 @@
 [English](README.md) · [繁體中文](README.zh-TW.md) · **日本語**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.1.1-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
+[![Release](https://img.shields.io/badge/release-v0.1.2-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
 
 インディーゲーム開発者向けの、**モジュール式・商用利用可能（MIT License）**な 2.5D 動的立ち絵制作パイプラインおよび **RPGツクールMZ（PixiJS 5.3.12）** ネイティブ統合ツールキットです。  
 用途に合わせて単体でも連携でも使える**2つの独立ステップ**に分離されています：

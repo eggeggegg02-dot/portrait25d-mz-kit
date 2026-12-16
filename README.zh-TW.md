@@ -3,7 +3,7 @@
 [English](README.md) · **繁體中文** · [日本語](README.ja.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.1.1-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
+[![Release](https://img.shields.io/badge/release-v0.1.2-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
 
 一套**模組化、可商用（MIT License）**的 2.5D 動態立繪產線與 **RPG Maker MZ（PixiJS 5.3.12）** 原生整合工具組。  
 專為獨立遊戲開發者設計，將工作流拆分為可自由組合的**兩大獨立步驟**：

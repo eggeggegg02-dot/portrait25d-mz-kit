@@ -3,7 +3,7 @@
 **English** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.1.1-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
+[![Release](https://img.shields.io/badge/release-v0.1.2-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
 
 A **modular, commercially safe (MIT License)** 2.5D animated portrait production pipeline and native **RPG Maker MZ (PixiJS 5.3.12)** integration toolkit.  
 Designed for indie game developers, the workflow splits cleanly into **two independent steps** that can be used separately or end-to-end:

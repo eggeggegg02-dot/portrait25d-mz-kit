@@ -3,8 +3,28 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc [v0.1.0] L2DMZ 入口 B：分層網格立繪（Portrait25D 格式，含 NB3 拆層輸出）。排在 Portrait25DCore 與 L2DMZ_Bridge 下方。
- * @author L2DMZ skill
+ * @plugindesc [v0.1.2] L2DMZ Input B: Layered mesh portrait backend (Portrait25D). Place BELOW Portrait25DCore and L2DMZ_Bridge.
+ * @author Portrait25D-MZ-Kit
+ * @url https://github.com/eggeggegg02-dot/portrait25d-mz-kit
+ * @base L2DMZ_Bridge
+ * @orderAfter L2DMZ_Bridge
+ * @orderAfter Portrait25DCore
+ *
+ * @help
+ * Requires: Portrait25DCore.js (placed ABOVE this plugin) and L2DMZ_Bridge.js.
+ * Do not enable legacy Portrait25D_MZ.js at the same time (it would render twice).
+ *
+ * Manifest backend: "portrait25d", with portrait25d.rig pointing to the Portrait25D rig JSON.
+ * Expression values:
+ *   "smile"        Swap to expressions.smile variant (falls back to pose if not defined)
+ *   "pose:gaze_r"  Trigger a pose (default/turn_l/turn_r/gaze_r/gaze_l/gaze_up/gaze_dn/nod/blink/talk/poke)
+ * Motion values: "poke" or "pose:<poseName>"; unlisted names fall back to Bridge built-in motions.
+ */
+/*:zh_TW
+ * @target MZ
+ * @plugindesc [v0.1.2] L2DMZ 入口 B：分層網格立繪（Portrait25D 格式，含 NB3 拆層輸出）。排在 Portrait25DCore 與 L2DMZ_Bridge 下方。
+ * @author Portrait25D-MZ-Kit
+ * @url https://github.com/eggeggegg02-dot/portrait25d-mz-kit
  * @base L2DMZ_Bridge
  * @orderAfter L2DMZ_Bridge
  * @orderAfter Portrait25DCore
@@ -18,6 +38,21 @@
  *   "smile"        綁定 JSON 的 expressions.smile（換差分圖）；沒有這個表情時當成姿勢
  *   "pose:gaze_r"  指定姿勢（default/turn_l/turn_r/gaze_r/gaze_l/gaze_up/gaze_dn/nod/blink/talk/poke）
  * 動作對應（motions）的值："poke"（戳臉）或 "pose:<姿勢>"；沒列到的名稱交給 Bridge 的通用動作。
+ */
+/*:ja
+ * @target MZ
+ * @plugindesc [v0.1.2] L2DMZ 入口 B：レイヤーメッシュ立ち絵（Portrait25D 形式）。Portrait25DCore と L2DMZ_Bridge の下に配置。
+ * @author Portrait25D-MZ-Kit
+ * @url https://github.com/eggeggegg02-dot/portrait25d-mz-kit
+ * @base L2DMZ_Bridge
+ * @orderAfter L2DMZ_Bridge
+ * @orderAfter Portrait25DCore
+ *
+ * @help
+ * 必須：Portrait25DCore.js（本プラグインの上に配置）、L2DMZ_Bridge.js。
+ * 旧 Portrait25D_MZ.js との同時有効化は避けてください（二重描画になります）。
+ *
+ * マニフェストの backend に "portrait25d" を指定し、portrait25d.rig にリグ JSON を指定します。
  */
 
 (() => {

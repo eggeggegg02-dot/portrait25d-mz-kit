@@ -3,8 +3,34 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc [v0.1.0] L2DMZ 入口 A：Live2D Cubism 3/4 模型（.model3.json）。Cubism Core 由使用者自備。排在 L2DMZ_Bridge 下方。
- * @author L2DMZ skill
+ * @plugindesc [v0.1.2] L2DMZ Input A: Live2D Cubism 3/4 model backend (.model3.json). User supplies Cubism Core. Place BELOW L2DMZ_Bridge.
+ * @author Portrait25D-MZ-Kit
+ * @url https://github.com/eggeggegg02-dot/portrait25d-mz-kit
+ * @base L2DMZ_Bridge
+ * @orderAfter L2DMZ_Bridge
+ *
+ * @param coreFile
+ * @text Cubism Core Filename
+ * @desc Cubism Core file placed in js/libs/. Not bundled; download from Live2D's official website and check its license.
+ * @default live2dcubismcore.min.js
+ *
+ * @param displayLib
+ * @text pixi-live2d-display Filename
+ * @desc Placed in js/libs/. RPG Maker MZ 1.x uses PixiJS 5.3, which requires v0.3.x (v0.4+ requires PixiJS 6).
+ * @default pixi-live2d-display-0.3.1.cubism4.min.js
+ *
+ * @help
+ * Manifest backend: "cubism4", with cubism4.model3 pointing to *.model3.json.
+ * The importer places models in live2d/<id>/ (outside img/ so "Encrypt Images" won't break PIXI loading).
+ *
+ * License note: Cubism Core is proprietary software of Live2D Inc. Review Live2D's
+ * Cubism SDK Release License terms before commercial distribution.
+ */
+/*:zh_TW
+ * @target MZ
+ * @plugindesc [v0.1.2] L2DMZ 入口 A：Live2D Cubism 3/4 模型（.model3.json）。Cubism Core 由使用者自備。排在 L2DMZ_Bridge 下方。
+ * @author Portrait25D-MZ-Kit
+ * @url https://github.com/eggeggegg02-dot/portrait25d-mz-kit
  * @base L2DMZ_Bridge
  * @orderAfter L2DMZ_Bridge
  *
@@ -29,6 +55,28 @@
  *
  * 授權：Cubism Core 是 Live2D 的專有軟體，使用與發布遊戲前請自行確認 Live2D 的
  * 「Cubism SDK Release License」條件（小規模事業／個人有免授權費的門檻，以官網為準）。
+ */
+/*:ja
+ * @target MZ
+ * @plugindesc [v0.1.2] L2DMZ 入口 A：Live2D Cubism 3/4 モデル（.model3.json）。Cubism Core は利用者用意。L2DMZ_Bridge の下に配置。
+ * @author Portrait25D-MZ-Kit
+ * @url https://github.com/eggeggegg02-dot/portrait25d-mz-kit
+ * @base L2DMZ_Bridge
+ * @orderAfter L2DMZ_Bridge
+ *
+ * @param coreFile
+ * @text Cubism Core ファイル名
+ * @desc js/libs/ に配置する Cubism Core。同梱されていませんので Live2D 公式サイトより入手してください。
+ * @default live2dcubismcore.min.js
+ *
+ * @param displayLib
+ * @text pixi-live2d-display ファイル名
+ * @desc js/libs/ に配置。MZ 1.x の PixiJS 5.3 では 0.3.x 系が必要です。
+ * @default pixi-live2d-display-0.3.1.cubism4.min.js
+ *
+ * @help
+ * マニフェストの backend に "cubism4"、cubism4.model3 に *.model3.json を指定します。
+ * 暗号化画像の影響を避けるため、モデルは live2d/<id>/ へ配置されます。
  */
 
 (() => {

@@ -6,6 +6,15 @@ All notable changes to **Portrait25D-MZ-Kit** (Step 1: Layered 2.5D Portrait Rig
 
 ---
 
+## [v0.1.2] - 2026-12-17
+
+### Changed — English Default Plugin Manager UI (`/*:` + `/*:zh_TW` + `/*:ja`)
+- **English**: Updated `L2DMZ_Bridge.js`, `L2DMZ_Backend_Portrait25D.js`, and `L2DMZ_Backend_Cubism.js` so the default RPG Maker MZ Plugin Manager header (`/*:`) is English, with dedicated `/*:zh_TW` and `/*:ja` localized blocks (all `@param` / `@command` / `@arg` keys remain 100% unchanged).
+- **繁體中文**：將三支 MZ 插件的預設插件管理器標頭（`/*:`）改為英文，並保留完整 `/*:zh_TW` 繁中與 `/*:ja` 日文語系區塊（所有參數與指令鍵名 100% 相容不變）。
+- **日本語**：3 本の MZ プラグインのデフォルトヘッダー（`/*:`）を英語に変更し、`/*:zh_TW`・`/*:ja` の多言語ブロックを追加しました（パラメータ・コマンド識別子は 100% 互換）。
+
+---
+
 ## [v0.1.1] - 2026-12-17
 
 ### Added — Trilingual Documentation (EN / ZH-TW / JA)

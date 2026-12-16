@@ -4,9 +4,148 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc [v0.1.0] 動態立繪通用橋接層：用素材清單載入立繪，事件指令不分後端（靜態分層／Portrait25D／Cubism）。
- * @author L2DMZ skill
- * @url https://github.com/
+ * @plugindesc [v0.1.2] Universal animated portrait bridge: manifest-driven display across static, Portrait25D, and Cubism backends.
+ * @author Portrait25D-MZ-Kit
+ * @url https://github.com/eggeggegg02-dot/portrait25d-mz-kit
+ *
+ * @help
+ * Assets are imported by tools/l2dmz_import.py:
+ *   data/l2dmz/<id>.json        Manifest JSON (with rewritten asset paths)
+ *   img/l2dmz/<id>/...          Images (loaded via ImageManager; compatible with "Encrypt Images")
+ *
+ * Backends:
+ *   static       Built-in. Base image + expression swap + mouth/blink overlays. Zero external libraries.
+ *   portrait25d  Requires L2DMZ_Backend_Portrait25D.js (placed BELOW this plugin).
+ *   cubism4      Requires L2DMZ_Backend_Cubism.js + user-supplied Live2D Cubism Core.
+ *
+ * All event commands use semantic names (e.g. expression "smile", motion "nod"),
+ * mapped by the manifest so switching backends requires zero event changes.
+ *
+ * Script API: window.L2DMZ (show / hide / setExpression / playMotion / setSpeaker / ...)
+ *
+ * @param slots
+ * @text Default Slots
+ * @type string
+ * @desc Comma-separated slot:xRatio:yRatio definitions. y=1 is bottom of screen.
+ * @default left:0.22:1,center:0.5:1,right:0.78:1
+ *
+ * @param dimBrightness
+ * @text Non-Speaker Brightness
+ * @type number
+ * @decimals 2
+ * @min 0
+ * @max 1
+ * @default 0.6
+ *
+ * @param autoLipSync
+ * @text Auto Lip-Sync with Message Window
+ * @type boolean
+ * @default true
+ *
+ * @param aboveWindows
+ * @text Render Portraits Above Windows
+ * @type boolean
+ * @default false
+ *
+ * @command Show
+ * @text Show Portrait
+ * @arg slot
+ * @text Slot
+ * @default center
+ * @arg id
+ * @text Asset ID
+ * @arg x
+ * @text X (blank = slot default)
+ * @arg y
+ * @text Y (blank = slot default)
+ * @arg scale
+ * @text Scale (blank = manifest default)
+ * @arg expression
+ * @text Expression (semantic name, optional)
+ * @arg fade
+ * @text Fade-In Frames
+ * @type number
+ * @default 15
+ * @arg wait
+ * @text Wait Until Loaded
+ * @type boolean
+ * @default true
+ *
+ * @command Hide
+ * @text Hide Portrait
+ * @arg slot
+ * @text Slot (blank = hide all)
+ * @arg fade
+ * @text Fade-Out Frames
+ * @type number
+ * @default 15
+ *
+ * @command Move
+ * @text Move Portrait
+ * @arg slot
+ * @text Slot
+ * @default center
+ * @arg x
+ * @text X
+ * @arg y
+ * @text Y
+ * @arg scale
+ * @text Scale
+ * @arg duration
+ * @text Duration Frames
+ * @type number
+ * @default 20
+ *
+ * @command Expression
+ * @text Set Expression
+ * @arg slot
+ * @text Slot
+ * @default center
+ * @arg name
+ * @text Expression Semantic Name
+ * @default default
+ *
+ * @command Motion
+ * @text Play Motion
+ * @arg slot
+ * @text Slot
+ * @default center
+ * @arg name
+ * @text Motion Semantic Name (built-in: hop/shake/nod)
+ * @default nod
+ *
+ * @command Speaker
+ * @text Set Active Speaker
+ * @arg slot
+ * @text Slot (blank = restore all brightness)
+ *
+ * @command Talk
+ * @text Manual Lip-Sync
+ * @arg slot
+ * @text Slot
+ * @default center
+ * @arg talking
+ * @text Talking
+ * @type boolean
+ * @default true
+ *
+ * @command Gaze
+ * @text Set Gaze
+ * @arg slot
+ * @text Slot
+ * @default center
+ * @arg x
+ * @text Horizontal -1 (left) to 1 (right)
+ * @default 0
+ * @arg y
+ * @text Vertical -1 (down) to 1 (up)
+ * @default 0
+ */
+/*:zh_TW
+ * @target MZ
+ * @plugindesc [v0.1.2] 動態立繪通用橋接層：用素材清單載入立繪，事件指令不分後端（靜態分層／Portrait25D／Cubism）。
+ * @author Portrait25D-MZ-Kit
+ * @url https://github.com/eggeggegg02-dot/portrait25d-mz-kit
  *
  * @help
  * 素材由 l2dmz_import.py 匯入：
@@ -129,6 +268,142 @@
  * @default 0
  * @arg y
  * @text 垂直 -1（下）～1（上）
+ * @default 0
+ */
+/*:ja
+ * @target MZ
+ * @plugindesc [v0.1.2] 動的立ち絵共通ブリッジ層：マニフェスト経由で static / Portrait25D / Cubism を統一制御します。
+ * @author Portrait25D-MZ-Kit
+ * @url https://github.com/eggeggegg02-dot/portrait25d-mz-kit
+ *
+ * @help
+ * 素材は tools/l2dmz_import.py で導入します：
+ *   data/l2dmz/<id>.json        マニフェスト JSON
+ *   img/l2dmz/<id>/...          画像（ImageManager 経由で読込・「暗号化画像」対応）
+ *
+ * バックエンド：
+ *   static       標準内蔵。基本画像＋表情差分＋口パク／まばたき。外部ライブラリ不要。
+ *   portrait25d  L2DMZ_Backend_Portrait25D.js を本プラグインの下に配置してください。
+ *   cubism4      L2DMZ_Backend_Cubism.js と Live2D Cubism Core が必要です。
+ *
+ * スクリプト API：window.L2DMZ（show / hide / setExpression / playMotion / setSpeaker / ...）
+ *
+ * @param slots
+ * @text デフォルトスロット
+ * @type string
+ * @desc スロット名:x比率:y比率 をカンマ区切りで指定（y=1 は画面下端）。
+ * @default left:0.22:1,center:0.5:1,right:0.78:1
+ *
+ * @param dimBrightness
+ * @text 非話者の明度
+ * @type number
+ * @decimals 2
+ * @min 0
+ * @max 1
+ * @default 0.6
+ *
+ * @param autoLipSync
+ * @text メッセージ自動口パク
+ * @type boolean
+ * @default true
+ *
+ * @param aboveWindows
+ * @text ウィンドウより前面に表示
+ * @type boolean
+ * @default false
+ *
+ * @command Show
+ * @text 立ち絵を表示
+ * @arg slot
+ * @text スロット
+ * @default center
+ * @arg id
+ * @text 素材 ID
+ * @arg x
+ * @text X（空欄＝スロット標準）
+ * @arg y
+ * @text Y（空欄＝スロット標準）
+ * @arg scale
+ * @text 拡大率（空欄＝マニフェスト標準）
+ * @arg expression
+ * @text 表情（セマンティック名・省略可）
+ * @arg fade
+ * @text フェードイン（フレーム）
+ * @type number
+ * @default 15
+ * @arg wait
+ * @text 読込完了を待つ
+ * @type boolean
+ * @default true
+ *
+ * @command Hide
+ * @text 立ち絵を非表示
+ * @arg slot
+ * @text スロット（空欄＝すべて）
+ * @arg fade
+ * @text フェードアウト（フレーム）
+ * @type number
+ * @default 15
+ *
+ * @command Move
+ * @text 立ち絵を移動
+ * @arg slot
+ * @text スロット
+ * @default center
+ * @arg x
+ * @text X
+ * @arg y
+ * @text Y
+ * @arg scale
+ * @text 拡大率
+ * @arg duration
+ * @text 移動時間（フレーム）
+ * @type number
+ * @default 20
+ *
+ * @command Expression
+ * @text 表情を変更
+ * @arg slot
+ * @text スロット
+ * @default center
+ * @arg name
+ * @text 表情名
+ * @default default
+ *
+ * @command Motion
+ * @text モーション再生
+ * @arg slot
+ * @text スロット
+ * @default center
+ * @arg name
+ * @text モーション名（標準: hop/shake/nod）
+ * @default nod
+ *
+ * @command Speaker
+ * @text 話者を設定
+ * @arg slot
+ * @text スロット（空欄＝全員の明度を戻す）
+ *
+ * @command Talk
+ * @text 手動口パク
+ * @arg slot
+ * @text スロット
+ * @default center
+ * @arg talking
+ * @text 発話中
+ * @type boolean
+ * @default true
+ *
+ * @command Gaze
+ * @text 視線を設定
+ * @arg slot
+ * @text スロット
+ * @default center
+ * @arg x
+ * @text 水平 -1（左）〜1（右）
+ * @default 0
+ * @arg y
+ * @text 垂直 -1（下）〜1（上）
  * @default 0
  */
 
