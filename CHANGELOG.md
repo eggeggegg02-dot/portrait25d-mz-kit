@@ -6,6 +6,15 @@ All notable changes to **Portrait25D-MZ-Kit** (Step 1: Layered 2.5D Portrait Rig
 
 ---
 
+## [v0.1.1] - 2026-12-17
+
+### Added — Trilingual Documentation (EN / ZH-TW / JA)
+- **English**: Added full English-first [`README.md`](README.md), Traditional Chinese [`README.zh-TW.md`](README.zh-TW.md), and Japanese [`README.ja.md`](README.ja.md) with cross-language switcher links at the top of each guide.
+- **繁體中文**：補齊中日英三語完整說明文件（英文主頁 `README.md`、繁中 `README.zh-TW.md`、日文 `README.ja.md`），並於各頁頂部加入一鍵語系切換導覽。
+- **日本語**：英語メインの `README.md`、繁体字中国語版 `README.zh-TW.md`、日本語版 `README.ja.md` の三言語ドキュメントを整備し、ページ上部から相互切替できるようにしました。
+
+---
+
 ## [v0.1.0] - 2026-12-16
 
 ### Added — Step 1 (`step1-portrait-rig/`: 單張靜態圖 → 分層 2.5D 動態立繪素材)
