@@ -3,7 +3,8 @@
 [English](README.md) · [繁體中文](README.zh-TW.md) · **日本語**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.1.2-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
+[![CI](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/badge/release-v0.1.3-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
 
 インディーゲーム開発者向けの、**モジュール式・商用利用可能（MIT License）**な 2.5D 動的立ち絵制作パイプラインおよび **RPGツクールMZ（PixiJS 5.3.12）** ネイティブ統合ツールキットです。  
 用途に合わせて単体でも連携でも使える**2つの独立ステップ**に分離されています：
@@ -56,7 +57,7 @@
     --license "<素材ライセンス>" \
     --import-to <MZプロジェクトフォルダ> --install-plugin --demo-event 1:8:5
   ```
-- **入口 A（正規ライセンス済み Cubism 3/4 モデル）**：
+- **入口 A（正規ライセンス済み Cubism 3/4 モデル — 実験的）**：
   ```bash
   python3 step2-mz-import/tools/l2dmz_from_cubism.py \
     --model3 <モデルフォルダ>/<名前>.model3.json \
@@ -65,12 +66,17 @@
     --license "<モデルライセンス>" \
     --import-to <MZプロジェクトフォルダ> --install-plugin --demo-event 1:8:5
   ```
-  *(※ Cubism Core `live2dcubismcore.min.js` は利用者ご自身で Live2D 公式サイトからダウンロードし、`<MZプロジェクト>/js/libs/` に配置してください。本リポジトリでは再配布していません。)*
+  *(※ Cubism 3/4 バックエンドは現在**実験的（Experimental）**扱いです。実モデルと Cubism Core での完全な実機検証は今後の課題です。`live2dcubismcore.min.js` は利用者ご自身で Live2D 公式サイトから入手し、`<MZプロジェクト>/js/libs/` に配置してください。)*
 
-- **自動ヘッドレスブラウザ検証**：
+- **自動ヘッドレスブラウザ検証** *(正規の RPGツクールMZ プロジェクト・Node.js・Playwright Chromium がローカルに必要です)*：
   ```bash
   bash step2-mz-import/tests/run_test.sh <MZプロジェクトフォルダ> <テスト出力フォルダ> --id=<キャラID>
   ```
+
+### 既知の制限（`v0.1.x`）
+- **戦闘シーン（`Scene_Battle`）**：現在はマップシーン（`Scene_Map`）中心で検証済みであり、戦闘シーンは未検証です。
+- **Cubism 3/4 路線**：現在**実験的**位置づけです。正規ライセンスモデルでの動作確認レポートを歓迎します。
+- **ステップ 1 Mode 2 / Mode 3 統一バックエンド**：Shader および `.webm` 動画バックエンドは今後のリリースで対応予定です。
 
 ### パターン C：ステップ 1 + 2 一貫利用
 1. `step1-portrait-rig/SKILL.md` の規約に従い、同サイズのパーツ分割画像を出力します（`02b_back_hair`, `03_body`, `04_face`, `05_eye_sclera`, `06_eye_irises`, `07_eyelashes_brows`, `08_mouth`, `09_front_bangs` 等。表情差分は `<部位>@<表情名>`）。

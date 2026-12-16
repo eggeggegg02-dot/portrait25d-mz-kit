@@ -3,7 +3,8 @@
 **English** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.1.2-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
+[![CI](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/badge/release-v0.1.3-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
 
 A **modular, commercially safe (MIT License)** 2.5D animated portrait production pipeline and native **RPG Maker MZ (PixiJS 5.3.12)** integration toolkit.  
 Designed for indie game developers, the workflow splits cleanly into **two independent steps** that can be used separately or end-to-end:
@@ -56,7 +57,7 @@ See [`step2-mz-import/SKILL.md`](step2-mz-import/SKILL.md) for full details:
     --license "<asset-license>" \
     --import-to <mz-project-dir> --install-plugin --demo-event 1:8:5
   ```
-- **Input A (Licensed Live2D Cubism 3/4 Model)**:
+- **Input A (Licensed Live2D Cubism 3/4 Model — Experimental)**:
   ```bash
   python3 step2-mz-import/tools/l2dmz_from_cubism.py \
     --model3 <model-dir>/<name>.model3.json \
@@ -65,12 +66,17 @@ See [`step2-mz-import/SKILL.md`](step2-mz-import/SKILL.md) for full details:
     --license "<model-license>" \
     --import-to <mz-project-dir> --install-plugin --demo-event 1:8:5
   ```
-  *(Note: You must download `live2dcubismcore.min.js` directly from Live2D's official website and place it in `<mz-project>/js/libs/`. This repository does **not** redistribute it.)*
+  *(Note: The Cubism 3/4 backend is currently **experimental**—verified at the library/API integration level, pending end-to-end testing with a real licensed `.model3.json` + Cubism Core. You must download `live2dcubismcore.min.js` directly from Live2D's official website and place it in `<mz-project>/js/libs/`. This repository does **not** redistribute it.)*
 
-- **Automated Headless Browser Verification**:
+- **Automated Headless Browser Verification** *(requires your own local RPG Maker MZ project containing official engine files, plus Node.js & Playwright Chromium)*:
   ```bash
   bash step2-mz-import/tests/run_test.sh <mz-project-dir> <test-output-dir> --id=<character-id>
   ```
+
+### Known Limitations (`v0.1.x`)
+- **Battle Scene (`Scene_Battle`)**: Currently tested on `Scene_Map`; battle scene portrait display has not been end-to-end verified yet.
+- **Cubism 3/4 Backend**: Marked **Experimental** until community-verified with a licensed Cubism 4 model.
+- **Step 1 Mode 2 / Mode 3 Unified Backend**: Mode 2 shader CG and Mode 3 `.webm` loop video backends for `L2DMZ_Bridge` are planned for an upcoming release.
 
 ### Scenario C: Step 1 + Step 2 End-to-End
 1. Follow `step1-portrait-rig/SKILL.md` to generate same-size layer files using standard semantic names (`02b_back_hair`, `03_body`, `04_face`, `05_eye_sclera`, `06_eye_irises`, `07_eyelashes_brows`, `08_mouth`, `09_front_bangs`; expression variants use `<part>@<expression>`).

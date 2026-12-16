@@ -3,7 +3,8 @@
 [English](README.md) · **繁體中文** · [日本語](README.ja.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.1.2-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
+[![CI](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/badge/release-v0.1.3-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
 
 一套**模組化、可商用（MIT License）**的 2.5D 動態立繪產線與 **RPG Maker MZ（PixiJS 5.3.12）** 原生整合工具組。  
 專為獨立遊戲開發者設計，將工作流拆分為可自由組合的**兩大獨立步驟**：
@@ -55,7 +56,7 @@
     --license "<素材授權>" \
     --import-to <MZ專案資料夾> --install-plugin --demo-event 1:8:5
   ```
-- **入口 A（已授權 Cubism 3/4 模型）**：
+- **入口 A（已授權 Cubism 3/4 模型 — 實驗性）**：
   ```bash
   python3 step2-mz-import/tools/l2dmz_from_cubism.py \
     --model3 <模型資料夾>/<名稱>.model3.json \
@@ -64,11 +65,16 @@
     --license "<模型授權>" \
     --import-to <MZ專案資料夾> --install-plugin --demo-event 1:8:5
   ```
-  *(註：Cubism Core `live2dcubismcore.min.js` 須由使用者自行至 Live2D 官網下載並放入 `<MZ專案>/js/libs/`，本儲存庫不代為散布。)*
-- **自動化無頭瀏覽器驗收**：
+  *(註：Cubism 3/4 路線目前標示為**實驗性（Experimental）**，已完成程式庫串接與語法檢查，尚待有合法授權 Live2D 模型的開發者協助實機端對端測試。Cubism Core `live2dcubismcore.min.js` 須自行至 Live2D 官網下載並放入 `<MZ專案>/js/libs/`，本儲存庫不代為散布。)*
+- **自動化無頭瀏覽器驗收** *(需由使用者自備含官方引擎檔的本機 RPG Maker MZ 專案，以及 Node.js ＋ Playwright Chromium)*：
   ```bash
   bash step2-mz-import/tests/run_test.sh <MZ專案資料夾> <測試輸出資料夾> --id=<角色ID>
   ```
+
+### 已知限制（`v0.1.x`）
+- **戰鬥場景（`Scene_Battle`）**：目前主要於地圖場景（`Scene_Map`）實測通過，戰鬥場景尚未完整實測。
+- **Cubism 3/4 路線**：目前為**實驗性**，歡迎持有合法授權模型的開發者回報實機測試結果。
+- **步驟 1 Mode 2 / Mode 3 統一後端**：Mode 2 Shader 與 Mode 3 `.webm` 影片後端規劃於後續版本補齊。
 
 ### 情境 C：步驟 1 + 2 一條龍
 1. 依 `step1-portrait-rig/SKILL.md` 產出同尺寸分層圖資料夾（檔名含部位詞如 `02b_back_hair`, `03_body`, `04_face`, `05_eye_sclera`, `06_eye_irises`, `07_eyelashes_brows`, `08_mouth`, `09_front_bangs`；表情差分用 `<部位>@<表情名>`）。

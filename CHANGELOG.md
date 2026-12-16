@@ -6,6 +6,15 @@ All notable changes to **Portrait25D-MZ-Kit** (Step 1: Layered 2.5D Portrait Rig
 
 ---
 
+## [v0.1.3] - 2026-12-17
+
+### Added & Changed
+- Added GitHub Actions CI workflow (`.github/workflows/ci.yml`): Python `py_compile`, JS `node --check`, JSON schema/manifest validation, and `l2dmz_import.py --dry-run` against `examples/placeholder_girl` (without requiring official MZ engine files).
+- Marked the Cubism 3/4 backend as **Experimental** across EN / ZH-TW / JA READMEs, and documented known limitations (`Scene_Battle` untested, `run_test.sh` prerequisites).
+- Standardized `LICENSE` copyright holder to `eggeggegg02 and Contributors`.
+
+---
+
 ## [v0.1.2] - 2026-12-17
 
 ### Changed — English Default Plugin Manager UI (`/*:` + `/*:zh_TW` + `/*:ja`)
