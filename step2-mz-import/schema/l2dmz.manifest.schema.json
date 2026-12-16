@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "l2dmz.manifest.schema.json",
+  "title": "L2DMZ 動態立繪素材清單 v1",
+  "description": "一份清單描述一個角色。事件指令只用語意名稱（表情、動作），由清單對應到各後端的實際資料。檔案路徑一律相對於清單所在資料夾。",
+  "type": "object",
+  "required": ["format", "formatVersion", "id", "backend", "canvas", "anchor", "license"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "l2dmz" },
+    "formatVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_]{0,47}$", "description": "素材 ID，也是 MZ 裡的資料夾名與事件指令填的 ID" },
+    "name": { "type": "string" },
+    "backend": { "enum": ["static", "portrait25d", "cubism4"] },
+    "canvas": {
+      "type": "object", "required": ["width", "height"],
+      "properties": { "width": { "type": "number", "exclusiveMinimum": 0 }, "height": { "type": "number", "exclusiveMinimum": 0 } },
+      "description": "立繪原始畫布大小（像素）。錨點與覆蓋圖座標都以這個畫布為準。"
+    },
+    "anchor": {
+      "type": "object", "required": ["x", "y"],
+      "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 } },
+      "description": "畫布上哪一點對齊槽位座標。0.5,1 = 底部中央（腳底踩在畫面底）。"
+    },
+    "scale": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
+    "filtering": { "enum": ["linear", "nearest"], "default": "linear", "description": "像素風用 nearest" },
+    "expressions": {
+      "type": "object",
+      "description": "語意表情名 → 後端資料。static：圖片檔；portrait25d：姿態名（如 gaze_r）；cubism4：model3.json 內的 Expression 名稱。必須有 default。",
+      "additionalProperties": { "type": ["string", "null"] }
+    },
+    "motions": {
+      "type": "object",
+      "description": "語意動作名 → 後端資料。cubism4：{group, index}；portrait25d：姿態名或 poke。沒列到的名稱會退回內建通用動作 hop/shake/nod。",
+      "additionalProperties": {}
+    },
+    "static": {
+      "type": "object", "required": ["base"],
+      "properties": {
+        "base": { "type": "string" },
+        "mouth": {
+          "type": "object", "required": ["closed"],
+          "properties": {
+            "x": { "type": "number" }, "y": { "type": "number" },
+            "closed": { "type": "string" },
+            "open": { "type": "array", "items": { "type": "string" } },
+            "frameTicks": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "blink": {
+          "type": "object", "required": ["frames"],
+          "properties": {
+            "x": { "type": "number" }, "y": { "type": "number" },
+            "frames": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "interval": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+          }
+        }
+      }
+    },
+    "portrait25d": {
+      "type": "object", "required": ["rig"],
+      "properties": {
+        "rig": { "type": "string", "description": "Portrait25D 綁定 JSON（schemaVersion/canvas/pivots/layers）" },
+        "layersDir": { "type": "string", "default": "", "description": "圖層 PNG 所在子資料夾（相對清單）" }
+      }
+    },
+    "cubism4": {
+      "type": "object", "required": ["model3"],
+      "properties": {
+        "model3": { "type": "string", "description": "*.model3.json，其引用的 moc3／貼圖／physics／motion 都會一起複製" },
+        "lipSyncParam": { "type": "string", "default": "ParamMouthOpenY" },
+        "gaze": {
+          "type": "object",
+          "properties": { "angleX": { "type": "string" }, "angleY": { "type": "string" }, "eyeBallX": { "type": "string" }, "eyeBallY": { "type": "string" } }
+        }
+      }
+    },
+    "license": {
+      "type": "object", "required": ["assets", "runtime"],
+      "properties": {
+        "assets": { "type": "string", "description": "素材授權（自製／CC0／購買條款…）" },
+        "runtime": { "enum": ["none", "portrait25d", "cubism-core-user-supplied"] }
+      }
+    },
+    "credits": { "type": "array", "items": { "type": "string" } }
+  },
+  "allOf": [
+    { "if": { "properties": { "backend": { "const": "static" } } }, "then": { "required": ["static"] } },
+    { "if": { "properties": { "backend": { "const": "portrait25d" } } }, "then": { "required": ["portrait25d"] } },
+    { "if": { "properties": { "backend": { "const": "cubism4" } } }, "then": { "required": ["cubism4"] } }
+  ]
+}

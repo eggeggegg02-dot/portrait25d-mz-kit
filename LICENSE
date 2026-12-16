@@ -1,0 +1,28 @@
+MIT License
+
+Copyright (c) 2026 Portrait25D-MZ-Kit Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+Third-Party Notices:
+- `step2-mz-import/vendor/pixi-live2d-display-0.3.1.cubism4.min.js`: MIT License (see `step2-mz-import/vendor/pixi-live2d-display.LICENSE`). Bundles Live2D Cubism Framework under the Live2D Open Software License.
+- Live2D Cubism Core (`live2dcubismcore.min.js`) is NOT distributed in this repository. Users opting for Entry A (Cubism 4) must download it directly from Live2D Inc. and comply with Live2D's licensing terms.
+- RPG Maker MZ engine files (`rmmz_*.js`) are NOT distributed in this repository.
+- "Live2D" is a registered trademark of Live2D Inc. This project is an independent open-source toolset and is not affiliated with Live2D Inc. or KADOKAWA / Gotcha Gotcha Games.

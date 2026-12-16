@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Node / Playwright artifacts
+node_modules/
+test-results/
+playwright-report/
+
+# Environment, backups, OS junk
+.env
+.env.*
+*.bak
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/l2dmz.manifest.schema.json",
+  "format": "l2dmz",
+  "formatVersion": 1,
+  "id": "placeholder_girl",
+  "name": "占位角色（純色幾何）",
+  "backend": "static",
+  "canvas": { "width": 360, "height": 540 },
+  "anchor": { "x": 0.5, "y": 1.0 },
+  "scale": 0.9,
+  "filtering": "linear",
+  "expressions": {
+    "default": "base.png",
+    "smile": "expr_smile.png"
+  },
+  "motions": {},
+  "static": {
+    "base": "base.png",
+    "mouth": { "x": 160, "y": 203, "closed": "mouth_0.png", "open": ["mouth_1.png", "mouth_2.png"], "frameTicks": 5 },
+    "blink": { "x": 110, "y": 137, "frames": ["eye_half.png", "eye_closed.png"], "interval": [120, 300] }
+  },
+  "license": {
+    "assets": "CC0（本技能隨附占位圖，程式產生）",
+    "runtime": "none"
+  },
+  "credits": []
+}
