@@ -1,10 +1,11 @@
 # Portrait25D-MZ-Kit — RPG Maker MZ ネイティブ 2.5D 動的立ち絵制作＆導入ツールキット
 
-**Language / 語言 / 言語：** [English](README.md) | [繁體中文](README.zh-TW.md) | **日本語** | [Steam ワークショップ 3 言語テンプレート (BBCode)](steam_workshop/STEAM_WORKSHOP_TRILINGUAL.bbcode.txt)
+**Language / 語言 / 言語：** [English](README.md) | [繁體中文](README.zh-TW.md) | **日本語** | [🎮 Steam ワークショップ完全版デモ](https://steamcommunity.com/sharedfiles/filedetails/?id=3859663744)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/badge/release-v0.2.0-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
+[![Steam Workshop](https://img.shields.io/badge/Steam-Workshop%20Demo-1b2838.svg)](https://steamcommunity.com/sharedfiles/filedetails/?id=3859663744)
 
 ![RPG Maker MZ 2キャラ同時 2.5D 立ち絵実機アニメーション（日本語）](samples/previews/demo_showcase_ja.gif)
 

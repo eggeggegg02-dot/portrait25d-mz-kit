@@ -1,10 +1,11 @@
 # Portrait25D-MZ-Kit — Native 2.5D Dynamic Portrait Pipeline & RPG Maker MZ Integration
 
-**Language / 語言 / 言語:** **English** | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [Steam Workshop Trilingual Template (BBCode)](steam_workshop/STEAM_WORKSHOP_TRILINGUAL.bbcode.txt)
+**Language / 語言 / 言語:** **English** | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [🎮 Steam Workshop Live Demo](https://steamcommunity.com/sharedfiles/filedetails/?id=3859663744)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/badge/release-v0.2.0-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
+[![Steam Workshop](https://img.shields.io/badge/Steam-Workshop%20Demo-1b2838.svg)](https://steamcommunity.com/sharedfiles/filedetails/?id=3859663744)
 
 ![RPG Maker MZ Dual 2.5D Portrait Live Animated Demo (English)](samples/previews/demo_showcase_en.gif)
 
