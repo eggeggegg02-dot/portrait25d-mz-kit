@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0",
+  "id": "catgirl",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "filtering": "linear",
+  "premultipliedAlpha": false,
+  "pivots": {
+    "waist": [
+      0.5195,
+      0.92
+    ],
+    "head": [
+      0.5195,
+      0.5772
+    ],
+    "neckLineY": 0.6222,
+    "eyeCenterY": 0.4272,
+    "eyeHalfH": 0.0842,
+    "browCutY": 0.3464,
+    "blinkDrop": 54.0,
+    "irisOffsetY": 0.0,
+    "mouthCenterY": 0.5264,
+    "cheekPoke": [
+      0.6007,
+      0.4456
+    ]
+  },
+  "layers": [
+    {
+      "id": "cat_tail",
+      "file": "cat_tail.png",
+      "kind": "cat_tail",
+      "bbox": {
+        "x": 757,
+        "y": 904,
+        "w": 167,
+        "h": 120
+      },
+      "gridX": 14,
+      "gridY": 14
+    },
+    {
+      "id": "back_hair",
+      "file": "back_hair.png",
+      "kind": "back_hair",
+      "bbox": {
+        "x": 303,
+        "y": 117,
+        "w": 576,
+        "h": 506
+      },
+      "gridX": 20,
+      "gridY": 24
+    },
+    {
+      "id": "cat_ear_left",
+      "file": "cat_ear_left.png",
+      "kind": "cat_ear_left",
+      "bbox": {
+        "x": 303,
+        "y": 103,
+        "w": 140,
+        "h": 233
+      },
+      "gridX": 8,
+      "gridY": 8
+    },
+    {
+      "id": "cat_ear_right",
+      "file": "cat_ear_right.png",
+      "kind": "cat_ear_right",
+      "bbox": {
+        "x": 518,
+        "y": 14,
+        "w": 227,
+        "h": 283
+      },
+      "gridX": 8,
+      "gridY": 8
+    },
+    {
+      "id": "body",
+      "file": "body.png",
+      "kind": "body",
+      "bbox": {
+        "x": 41,
+        "y": 507,
+        "w": 811,
+        "h": 517
+      },
+      "gridX": 18,
+      "gridY": 20
+    },
+    {
+      "id": "face",
+      "file": "face.png",
+      "kind": "face",
+      "bbox": {
+        "x": 343,
+        "y": 160,
+        "w": 378,
+        "h": 449
+      },
+      "gridX": 16,
+      "gridY": 16
+    },
+    {
+      "id": "eye_sclera",
+      "file": "eye_sclera.png",
+      "kind": "sclera",
+      "bbox": {
+        "x": 391,
+        "y": 380,
+        "w": 240,
+        "h": 115
+      },
+      "gridX": 8,
+      "gridY": 6
+    },
+    {
+      "id": "eye_irises",
+      "file": "eye_irises.png",
+      "kind": "irises",
+      "bbox": {
+        "x": 385,
+        "y": 366,
+        "w": 254,
+        "h": 127
+      },
+      "gridX": 8,
+      "gridY": 6,
+      "maskSource": "eye_sclera"
+    },
+    {
+      "id": "eyelashes_brows",
+      "file": "eyelashes_brows.png",
+      "kind": "lashes",
+      "bbox": {
+        "x": 363,
+        "y": 312,
+        "w": 299,
+        "h": 178
+      },
+      "gridX": 10,
+      "gridY": 8
+    },
+    {
+      "id": "eyes_shy",
+      "file": "eyes_shy.png",
+      "kind": "eyes_shy",
+      "bbox": {
+        "x": 381,
+        "y": 375,
+        "w": 249,
+        "h": 115
+      },
+      "gridX": 8,
+      "gridY": 6
+    },
+    {
+      "id": "mouth",
+      "file": "mouth.png",
+      "kind": "mouth",
+      "bbox": {
+        "x": 473,
+        "y": 518,
+        "w": 86,
+        "h": 42
+      },
+      "gridX": 6,
+      "gridY": 6
+    },
+    {
+      "id": "front_bangs",
+      "file": "front_bangs.png",
+      "kind": "bangs",
+      "bbox": {
+        "x": 303,
+        "y": 117,
+        "w": 577,
+        "h": 504
+      },
+      "gridX": 20,
+      "gridY": 24
+    }
+  ]
+}

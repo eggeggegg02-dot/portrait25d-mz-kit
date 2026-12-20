@@ -1,112 +1,120 @@
-# Portrait25D-MZ-Kit — 2.5D Animated Portrait Pipeline & RPG Maker MZ Integration Kit
+# Portrait25D-MZ-Kit — Native 2.5D Dynamic Portrait Pipeline & RPG Maker MZ Integration
 
-**English** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+**Language / 語言 / 言語:** **English** | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [Steam Workshop Trilingual Template (BBCode)](steam_workshop/STEAM_WORKSHOP_TRILINGUAL.bbcode.txt)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/release-v0.1.3-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
+[![Release](https://img.shields.io/badge/release-v0.2.0-green.svg)](https://github.com/eggeggegg02-dot/portrait25d-mz-kit/releases)
 
-A **modular, commercially safe (MIT License)** 2.5D animated portrait production pipeline and native **RPG Maker MZ (PixiJS 5.3.12)** integration toolkit.  
-Designed for indie game developers, the workflow splits cleanly into **two independent steps** that can be used separately or end-to-end:
+![RPG Maker MZ Dual 2.5D Portrait Live Animated Demo (English)](samples/previews/demo_showcase_en.gif)
 
-| Use Case | Directory to Use | Best For |
-| --- | --- | --- |
-| **Step 1 Only (Layer Decomposition / Rigging)** | [`step1-portrait-rig/`](step1-portrait-rig/) | You have a single static character illustration and want to produce clean layered 2.5D assets via AI semantic decomposition or offline scripts (plus seamless animated CG loops). |
-| **Step 2 Only (Import to RPG Maker MZ)** | [`step2-mz-import/`](step2-mz-import/) | You already have **layered PNG / chroma-key PNGs** or a **licensed Live2D Cubism 3/4 model (`.model3.json`)** and want to import and control it in RPG Maker MZ events. |
-| **Step 1 + Step 2 End-to-End** | `step1-portrait-rig/` → `step2-mz-import/` | Go from a single static portrait all the way to layered decomposition, packaging, automated RPG Maker MZ import, and headless browser verification. |
+A **modular, zero-proprietary-SDK, MIT-licensed** 2.5D layered mesh portrait pipeline and native **RPG Maker MZ (PixiJS 5.3.12)** `PIXI.Mesh` plugin kit.  
+Includes two drop-in tutorial sample characters derived from RPG Maker MZ's native bust portraits (**Heroine `heroine` — 8 layers** and **Catgirl `catgirl` — 12 layers, featuring independent cat-ear twitch / airplane-ear flatten, wagging lower-right tail, and `> <` shy squeezed-shut eyes**).
 
 ---
 
-## 1. Architecture Overview (Two Steps × Two Inputs × One Unified Output)
+## 1. Key Features (v0.2.0)
+
+- **Native PixiJS 5.3.12 Display-Tree Integration**: Renders cleanly between `_spriteset` and `_windowLayer` (never covers dialogue boxes, never creates a second WebGL Context).
+- **100% Compatible with MZ "Deploy → Encrypt Images" (`.png_`)**: Loads all PNGs through MZ's native `ImageManager.loadBitmap`, verified in deployed Windows builds.
+- **Multi-Slot Dialogue Presentation**: Supports `left` / `center` / `right` / custom slots, smooth fade-in/out, easeOutCubic move/scale tweens, **active-speaker highlight & non-speaker dimming**, and **active-speaker-only pointer tracking** (dimmed characters stay calm in idle animation).
+- **Automatic `Window_Message` Lip-Sync**: Mouth opens and closes automatically as dialogue text prints—no manual lip-sync command needed per message.
+- **Expressive 2.5D Physics**: Breathing, blinking, eye-sclera masked gaze, width-preserving hair sway, **independent cat-ear twitch + `±25°` shy airplane ears**, **S-curve cat-tail wag**, **localized dual-cheek Gaussian blush shader**, and **`> <` shy eye expression swap (`eyes_shy.png`)**.
+- **Save/Load & Scene Persistence**: Automatically persists active slots in `$gameSystem` across Map, Menu, Battle, Save, and Load with zero GPU texture leaks.
+- **Two Modular Steps**:
+  - **Step 1 ([`step1-portrait-rig/`](step1-portrait-rig/))**: Single static illustration → layered 2.5D assets or seamless animated CG loop.
+  - **Step 2 ([`step2-mz-import/`](step2-mz-import/))**: Zero-AI offline packer & MZ importer (supports layered PNGs, chroma-green layers, and optionally licensed Cubism 3/4 models).
+
+---
+
+## 2. 3-Minute Quick Start (Catgirl + Heroine Dual-Portrait Demo)
+
+### Step 1: Copy the Ready-to-Use Sample Pack into Your MZ Project
+Copy and merge all folders (`data/`, `img/`, `js/`) from [`samples/mz_ready_pack/`](samples/mz_ready_pack/) into your RPG Maker MZ project root:
 
 ```text
-[Step 1: Single Static Portrait → Layered Assets] (step1-portrait-rig/)
-  High-res anime portrait ──▶ 10–12 semantic layers (#00FF00 green-screen .jpg or transparent .png)
-  Pixel art / big motion  ──▶ Mode 3 seamless animated CG video (scripts/make_cg_seamless_loop.py)
-                                    │
-                                    ▼
-[Step 2: Animated Portrait → RPG Maker MZ] (step2-mz-import/)
-  Input A: Cubism 3/4 model (*.model3.json) ── tools/l2dmz_from_cubism.py ─┐
-  Input B: Step 1 layers / Artist PNG / Rig ── tools/l2dmz_from_layers.py ─┤
-                                                                           ▼
-                                               Shared Manifest (l2dmz.manifest.json)
-                                                                           │
-                                          tools/l2dmz_import.py (auto backup & plugin registration)
-                                                                           ▼
-                              RPG Maker MZ Project (L2DMZ_Bridge.js + Backend Plugin)
-                   Multi-slot / Fade & Easing / Speaker Dimming / Auto Lip-Sync / Save-Load / Encrypted Images
+<Your MZ Project>/
+├── data/portraits25d/
+│   ├── catgirl.json
+│   └── heroine.json
+├── img/portraits25d/
+│   ├── catgirl/  (12 pre-keyed Tight-BBox PNGs: ears, tail, > < shy eyes, etc.)
+│   └── heroine/  (8 pre-keyed Tight-BBox PNGs)
+└── js/plugins/
+    ├── Portrait25DCore.js
+    └── Portrait25D_MZ.js
 ```
 
----
+### Step 2: Enable Both Plugins in Order
+Open RPG Maker MZ → **Tools → Plugin Manager**, add and enable both plugins in this exact order:
+1. `Portrait25DCore` (**must be ABOVE**)
+2. `Portrait25D_MZ` (below; configure `autoLipSync` and `nonSpeakerDim` as desired)
 
-## 2. Quick Start
+### Step 3: Build a Dual-Character Dialogue Event
+Create a Map Event and add these Plugin Commands (`Portrait25D_MZ`) and Show Text commands:
 
-### Scenario A: Step 1 Only (Static Portrait → Layered 2.5D Assets)
-1. Read [`step1-portrait-rig/SKILL.md`](step1-portrait-rig/SKILL.md) and choose between **Mode 1** (high-res interactive portrait), **Mode 2** (lightweight shader CG), or **Mode 3** (seamless animated CG loop video).
-2. For `#00FF00` chroma-key layers, validate with [`step1-portrait-rig/scripts/chroma_clean_and_verify.py`](step1-portrait-rig/scripts/chroma_clean_and_verify.py). For animated CG loops, run [`step1-portrait-rig/scripts/make_cg_seamless_loop.py`](step1-portrait-rig/scripts/make_cg_seamless_loop.py).
-
-### Scenario B: Step 2 Only (Import Existing Assets into RPG Maker MZ)
-See [`step2-mz-import/SKILL.md`](step2-mz-import/SKILL.md) for full details:
-
-- **Input B (Layered PNG / Portrait25D — Zero Third-Party SDK Licensing Risk)**:
-  ```bash
-  python3 step2-mz-import/tools/l2dmz_from_layers.py \
-    --src <layers-folder> \
-    --id <character-id> \
-    --out <output-asset-folder> \
-    --license "<asset-license>" \
-    --import-to <mz-project-dir> --install-plugin --demo-event 1:8:5
-  ```
-- **Input A (Licensed Live2D Cubism 3/4 Model — Experimental)**:
-  ```bash
-  python3 step2-mz-import/tools/l2dmz_from_cubism.py \
-    --model3 <model-dir>/<name>.model3.json \
-    --id <character-id> \
-    --out <output-asset-folder> \
-    --license "<model-license>" \
-    --import-to <mz-project-dir> --install-plugin --demo-event 1:8:5
-  ```
-  *(Note: The Cubism 3/4 backend is currently **experimental**—verified at the library/API integration level, pending end-to-end testing with a real licensed `.model3.json` + Cubism Core. You must download `live2dcubismcore.min.js` directly from Live2D's official website and place it in `<mz-project>/js/libs/`. This repository does **not** redistribute it.)*
-
-- **Automated Headless Browser Verification** *(requires your own local RPG Maker MZ project containing official engine files, plus Node.js & Playwright Chromium)*:
-  ```bash
-  bash step2-mz-import/tests/run_test.sh <mz-project-dir> <test-output-dir> --id=<character-id>
-  ```
-
-### Known Limitations (`v0.1.x`)
-- **Battle Scene (`Scene_Battle`)**: Currently tested on `Scene_Map`; battle scene portrait display has not been end-to-end verified yet.
-- **Cubism 3/4 Backend**: Marked **Experimental** until community-verified with a licensed Cubism 4 model.
-- **Step 1 Mode 2 / Mode 3 Unified Backend**: Mode 2 shader CG and Mode 3 `.webm` loop video backends for `L2DMZ_Bridge` are planned for an upcoming release.
-
-### Scenario C: Step 1 + Step 2 End-to-End
-1. Follow `step1-portrait-rig/SKILL.md` to generate same-size layer files using standard semantic names (`02b_back_hair`, `03_body`, `04_face`, `05_eye_sclera`, `06_eye_irises`, `07_eyelashes_brows`, `08_mouth`, `09_front_bangs`; expression variants use `<part>@<expression>`).
-2. Feed that folder straight into `step2-mz-import/tools/l2dmz_from_layers.py --src ... --import-to <mz-project> --install-plugin` to perform soft-edge chroma keying, Tight-BBox cropping, `l2dmz.manifest.json` generation, and MZ import in one command.
+1. **Show Heroine (Left)**: `ShowPortrait` → `slot: left`, `charId: heroine`, `x: 215`, `y: 320`, `scale: 0.45`, `fadeDuration: 16`, `waitForLoad: true`
+2. **Show Catgirl (Right)**: `ShowPortrait` → `slot: right`, `charId: catgirl`, `x: 600`, `y: 320`, `scale: 0.45`, `fadeDuration: 16`, `waitForLoad: true`
+3. **Heroine Speaks (Highlighted + Auto Lip-Sync + Tracks Cursor; Catgirl Dims & Idles)**:
+   - `SetSpeaker` → `slot: left`
+   - Show Text (`Heroine`): `"I'm an 8-layer 2.5D portrait with automatic lip-sync!"`
+4. **Catgirl Speaks & Blushes (`> <` Shy Eyes + Rosy Cheeks + Flattened Airplane Ears)**:
+   - `SetSpeaker` → `slot: right`
+   - `SetPose` → `slot: right`, `pose: poke`
+   - Show Text (`Catgirl`): `"Myaa! Don't poke my cheek out of nowhere! (> < blush + airplane ears)"`
+5. **Restore Normal Expression & Clean Up**:
+   - `SetPose` → `slot: right`, `pose: default` (immediately restores open amber eyes & upright ears)
+   - `HideAllPortraits` → `fadeDuration: 16`
 
 ---
 
-## 3. Licensing & Commercial Safety
+## 3. Importing Your Own Layered Character (Zero-AI Offline Tool)
 
-| Item | Input B (Portrait25D Layered Mesh) | Input A (Cubism 3/4 Model) |
+Once you have same-size layered `.png` (transparent) or `#00FF00` chroma-green `.jpg` files, run the offline packer (auto soft-key, Tight-BBox crop, auto-computed pivots from eye/mouth/face bounds, and plugin install):
+
+```bash
+python step2-mz-import/tools/Portrait25D_MZ_Importer.py \
+  --src ./my_character_layers \
+  --mz-project ./MyMZGame \
+  --char-id my_hero \
+  --max-size 0   # 0=keep 1024px HD (<2 MB); 768 (~0.9 MB); 512 (<0.5 MB ultra-light)
+```
+*(Run `Portrait25D_MZ_Importer.py` with no arguments to launch the desktop GUI with a built-in size-tier dropdown—no CLI required.)*
+
+### Measured Footprint per Character (Under **2 MB** on Disk!)
+
+Thanks to automatic **Tight-BBox cropping** (removing 78%–88% empty transparent pixels) and tiered lightweight meshes (~2,000–2,500 vertices), each animated 2.5D character stays remarkably compact:
+
+| Output Tier (`--max-size`) | Disk Size (All PNGs + JSON) | GPU VRAM (Uncompressed RGBA) | System RAM (Mesh & State) | Best For |
+| --- | --- | --- | --- | --- |
+| **`1024px` HD (Default)** | **`1.44 MB`** (Catgirl 12 layers) / **`1.87 MB`** (Heroine 8 layers) | `5.5 – 6.9 MB` | `< 0.2 MB` | 1080p/2K desktop main cast |
+| **`768px` Balanced** | ~**`0.8 – 1.0 MB`** | `3.0 – 3.9 MB` | `< 0.2 MB` | Multi-character RPGs |
+| **`512px` Ultra-Light** | ~**`0.35 – 0.48 MB`** (< 0.5 MB) | `1.3 – 1.7 MB` | `< 0.2 MB` | Web / Mobile / 30+ cast (still 1.5× sharper than stock `330×350` MZ busts) |
+
+For the multi-backend bridge supporting both layered portraits and licensed Cubism 3/4 models (`L2DMZ_Bridge.js`), see [`step2-mz-import/SKILL.md`](step2-mz-import/SKILL.md).
+
+---
+
+## 4. License & Asset Separation Notice
+
+| Component | License | Notes |
 | --- | --- | --- |
-| **This Kit's Code** | MIT License (zero royalties, no revenue cap) | MIT License (includes MIT `pixi-live2d-display 0.3.1`) |
-| **Proprietary Runtime Dependencies** | **None** (pure JS `Portrait25DCore.js` + MZ native PixiJS) | Requires user-supplied Live2D Cubism Core (subject to Live2D terms) |
-| **MZ "Encrypt Images" Deployment** | ✅ Compatible (loads `img/l2dmz/<id>/` via `ImageManager`) | Separate `live2d/<id>/` directory (bypasses encryption) |
+| **All Code, Plugins, Python Tools, Skills & Docs** | **MIT License** | Free for personal and commercial games, zero royalties or revenue caps. |
+| **`samples/mz_ready_pack/img/portraits25d/` Sample Art** | **RPG Maker MZ RTP Derivative (Not MIT)** | Derived from RPG Maker MZ's bundled native bust portraits **solely for RPG Maker MZ & Steam Workshop educational demonstration**, subject to KADOKAWA / Gotcha Gotcha Games' RPG Maker MZ EULA. Replace with your own original artwork for non-MZ engines or standalone redistribution. |
 
-- **Non-Affiliation Notice**: *Live2D* is a registered trademark of Live2D Inc.; *RPG Maker MZ* is a product of KADOKAWA / Gotcha Gotcha Games. This repository contains **zero** `rmmz_*.js`, **zero** `live2dcubismcore.min.js`, and **zero** third-party copyrighted character art.
-
----
-
-## 4. AI-Assisted Notice / AI 輔助開發聲明 / AI支援に関するお知らせ
-
-- **English**: This project was developed by the author with AI assistance (Antigravity / Gemini, Claude, and GPT reviews) and verified via real RPG Maker MZ encrypted-image builds and automated headless Chromium tests (14/14 passed). All original code is clean-room MIT licensed. See [`docs/AI_ASSISTED_NOTICE.md`](docs/AI_ASSISTED_NOTICE.md).
-- **繁體中文**：本開源專案由作者結合 AI 工具（Antigravity / Gemini、Claude、GPT 跨平台審查）輔助開發，並經真實 RPG Maker MZ 加密部署實測與無頭 Chromium 自動化測試（14/14 通過）驗證。所有自研程式碼與文件皆採 Clean-Room 獨立開發，不含任何 AGPL-3.0 或非商用來源。詳見 [`docs/AI_ASSISTED_NOTICE.md`](docs/AI_ASSISTED_NOTICE.md)。
-- **日本語**：本プロジェクトは作者が AI 開発ツール（Antigravity / Gemini、Claude、GPT）の支援を受けて開発し、RPG Maker MZ 実機ビルドおよびヘッドレス Chromium 自動テスト（14/14 合格）で検証済みです。詳細は [`docs/AI_ASSISTED_NOTICE.md`](docs/AI_ASSISTED_NOTICE.md) をご覧ください。
+- **Non-Affiliation**: RPG Maker MZ is a product of KADOKAWA / Gotcha Gotcha Games. "Live2D" is a registered trademark of Live2D Inc. This repository does **not** include `rmmz_*.js` or `live2dcubismcore.min.js`.
 
 ---
 
-## 5. Documentation & Version History
+## 5. AI-Assisted Development Notice
+
+This project was developed by the author with AI assistance (Antigravity / Gemini, Claude, and GPT cross-platform reviews) and verified in live RPG Maker MZ encrypted-image builds and browser tests. All original code and documentation are clean-room MIT licensed. See [`docs/AI_ASSISTED_NOTICE.md`](docs/AI_ASSISTED_NOTICE.md) for the full trilingual notice.
+
+---
+
+## 6. Documentation & History
 
 - **Changelog**: [`CHANGELOG.md`](CHANGELOG.md)
-- **Detailed R&D Iteration & Verification Log (Sanitized, Traditional Chinese)**: [`docs/DEV_ITERATION_HISTORY.md`](docs/DEV_ITERATION_HISTORY.md)
-- **Step 2 Design Document**: [`docs/DESIGN_STEP2_MZ_IMPORT.md`](docs/DESIGN_STEP2_MZ_IMPORT.md)
-- **Full AI-Assisted Notice (EN / ZH-TW / JA)**: [`docs/AI_ASSISTED_NOTICE.md`](docs/AI_ASSISTED_NOTICE.md)
+- **Sanitized Development & Iteration History**: [`docs/DEV_ITERATION_HISTORY.md`](docs/DEV_ITERATION_HISTORY.md)
+- **Steam Workshop Trilingual Description (BBCode)**: [`steam_workshop/STEAM_WORKSHOP_TRILINGUAL.bbcode.txt`](steam_workshop/STEAM_WORKSHOP_TRILINGUAL.bbcode.txt)
+- **Sample Pack Guide**: [`samples/README.md`](samples/README.md)

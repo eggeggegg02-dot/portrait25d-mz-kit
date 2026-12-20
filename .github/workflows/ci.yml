@@ -31,15 +31,19 @@ jobs:
             step1-portrait-rig/scripts/make_cg_seamless_loop.py \
             step2-mz-import/tools/l2dmz_from_cubism.py \
             step2-mz-import/tools/l2dmz_from_layers.py \
-            step2-mz-import/tools/l2dmz_import.py
+            step2-mz-import/tools/l2dmz_import.py \
+            step2-mz-import/tools/Portrait25D_MZ_Importer.py
 
       - name: Check RPG Maker MZ plugins & test script syntax (node --check)
         run: |
           node --check step2-mz-import/plugins/L2DMZ_Bridge.js
           node --check step2-mz-import/plugins/L2DMZ_Backend_Portrait25D.js
           node --check step2-mz-import/plugins/Portrait25DCore.js
+          node --check step2-mz-import/plugins/Portrait25D_MZ.js
           node --check step2-mz-import/plugins/L2DMZ_Backend_Cubism.js
           node --check step2-mz-import/tests/l2dmz_headless_test.js
+          node --check samples/mz_ready_pack/js/plugins/Portrait25DCore.js
+          node --check samples/mz_ready_pack/js/plugins/Portrait25D_MZ.js
 
       - name: Validate JSON schema & example manifest
         run: |

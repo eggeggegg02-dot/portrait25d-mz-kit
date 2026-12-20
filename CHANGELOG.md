@@ -6,30 +6,17 @@ All notable changes to **Portrait25D-MZ-Kit** (Step 1: Layered 2.5D Portrait Rig
 
 ---
 
-## [v0.1.3] - 2026-12-17
+## [v0.2.0] - 2026-12-20
 
-### Added & Changed
-- Added GitHub Actions CI workflow (`.github/workflows/ci.yml`): Python `py_compile`, JS `node --check`, JSON schema/manifest validation, and `l2dmz_import.py --dry-run` against `examples/placeholder_girl` (without requiring official MZ engine files).
-- Marked the Cubism 3/4 backend as **Experimental** across EN / ZH-TW / JA READMEs, and documented known limitations (`Scene_Battle` untested, `run_test.sh` prerequisites).
-- Standardized `LICENSE` copyright holder to `eggeggegg02 and Contributors`.
+### Added — 原生雙角色教學範例（貓女 + 女主角）與中日英三語文件
+- **新增開箱即用教學包 `samples/mz_ready_pack/`**：內含 RPG Maker MZ 原生半身像改製之 `catgirl`（12 部件：雙貓耳、右下貓尾、`> <` 害羞眼等）與 `heroine`（8 部件）及即插即用插件，並全面移除早期外部測試角色參考。
+- **中日英三語教學與 Steam 工作坊模板**：新增 `README.md`（繁體中文）、`README.en.md`（English）、`README.ja.md`（日本語）、`samples/README.md`（授權分離聲明）與 `steam_workshop/STEAM_WORKSHOP_TRILINGUAL.bbcode.txt`。
+- **新增 `Portrait25D_MZ.js`（v1.1）與免 AI 一鍵打包器 `Portrait25D_MZ_Importer.py`**：提供不依賴多後端橋接的輕量 2 檔即插即用路線，同時保留 `L2DMZ_Bridge.js` 多後端路線。
 
----
-
-## [v0.1.2] - 2026-12-17
-
-### Changed — English Default Plugin Manager UI (`/*:` + `/*:zh_TW` + `/*:ja`)
-- **English**: Updated `L2DMZ_Bridge.js`, `L2DMZ_Backend_Portrait25D.js`, and `L2DMZ_Backend_Cubism.js` so the default RPG Maker MZ Plugin Manager header (`/*:`) is English, with dedicated `/*:zh_TW` and `/*:ja` localized blocks (all `@param` / `@command` / `@arg` keys remain 100% unchanged).
-- **繁體中文**：將三支 MZ 插件的預設插件管理器標頭（`/*:`）改為英文，並保留完整 `/*:zh_TW` 繁中與 `/*:ja` 日文語系區塊（所有參數與指令鍵名 100% 相容不變）。
-- **日本語**：3 本の MZ プラグインのデフォルトヘッダー（`/*:`）を英語に変更し、`/*:zh_TW`・`/*:ja` の多言語ブロックを追加しました（パラメータ・コマンド識別子は 100% 互換）。
-
----
-
-## [v0.1.1] - 2026-12-17
-
-### Added — Trilingual Documentation (EN / ZH-TW / JA)
-- **English**: Added full English-first [`README.md`](README.md), Traditional Chinese [`README.zh-TW.md`](README.zh-TW.md), and Japanese [`README.ja.md`](README.ja.md) with cross-language switcher links at the top of each guide.
-- **繁體中文**：補齊中日英三語完整說明文件（英文主頁 `README.md`、繁中 `README.zh-TW.md`、日文 `README.ja.md`），並於各頁頂部加入一鍵語系切換導覽。
-- **日本語**：英語メインの `README.md`、繁体字中国語版 `README.zh-TW.md`、日本語版 `README.ja.md` の三言語ドキュメントを整備し、ページ上部から相互切替できるようにしました。
+### Changed & Fixed — 雙人實機打磨升級
+- **`Portrait25DCore.js`（v1.1）**：新增 `cat_ear_left` / `cat_ear_right`（獨立週期抽動與 `poke` 時 ±25° 飛機耳）、`cat_tail`（S 曲線擺動）、`eyes_shy`（`poke` 時自動切換 `> <` 擠眼，恢復 `default` 切回正常眼）；移除直立全身圖硬編碼座標，全面支援任意畫幅比例（含 `1:1` 半身像）。
+- **`Portrait25D_MZ.js`（v1.1）**：升級為**雙頰高斯粉紅紅暈 Shader**（修正亮膚色上臉紅不明顯問題），並改為**僅當前高亮說話者追蹤滑鼠**（黯淡非說話角色維持自然待機動畫）。
+- **`Portrait25D_MZ_Importer.py`**：新增依實際 `bbox` 自動計算 `pivots`（眼、口、臉、頸線、眨眼落距），解除 2:3 全身像睫毛 Y 軸硬裁。
 
 ---
 

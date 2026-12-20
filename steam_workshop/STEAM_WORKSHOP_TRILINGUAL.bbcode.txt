@@ -1,0 +1,80 @@
+[h1]Portrait25D-MZ-Kit — RPG Maker MZ Native 2.5D Dynamic Portrait Demo (Catgirl + Heroine)[/h1]
+[b]GitHub Open-Source Repo (MIT Code):[/b] https://github.com/eggeggegg02-dot/portrait25d-mz-kit
+
+============================================================
+[h1]【繁體中文】RPG Maker MZ 原生 2.5D 動態立繪雙人教學範例[/h1]
+============================================================
+
+這是一套[b]零專有 SDK、原生 PixiJS 5.3.12 渲染、完整支援 MZ「部署 → 加密圖片（.png_）」[/b]的 2.5D 分層動態立繪插件與雙人教學範例（紅圍巾女主角 8 部件 ＋ 貓女 12 部件）。
+
+[h2]■ 主要功能[/h2]
+[list]
+[*] [b]雙槽位對話演出[/b]：支援左／中／右槽位、平滑淡入淡出與移動緩動、說話者自動高亮＋非說話者暗化。
+[*] [b]智慧滑鼠視線追蹤[/b]：僅當前高亮說話者追蹤滑鼠，非說話的暗化角色自動保持自然待機動畫。
+[*] [b]Window_Message 自動對嘴[/b]：不須每句對話手動寫開嘴指令，文字逐字顯示時自動同步嘴型。
+[*] [b]豐富部位物理與表情[/b]：呼吸、眨眼、眼球遮罩、寬度守恆髮絲飄動、[b]獨立雙貓耳週期抽動與 ±25° 飛機耳[/b]、[b]右下貓尾搖擺[/b]、[b]雙頰粉紅紅暈[/b]與 [b]> < 害羞擠眼表情切換[/b]。
+[*] [b]存讀檔與加密圖片相容[/b]：狀態寫入 $gameSystem，支援選單／戰鬥／存讀檔自動恢復，且 100% 相容加密部署。
+[*] [b]超輕量容量（單角色 < 2 MB）[/b]：自動 Tight-BBox 裁切省 78%–88% 透明畫素。實測 1024px 高解析貓女 12 層僅 [b]1.44 MB[/b]、女主角 8 層僅 [b]1.87 MB[/b]（系統 RAM < 0.2 MB）；打包工具另提供 512px 超輕量檔可壓至 [b]< 0.5 MB／人[/b]！
+[/list]
+
+[h2]■ 3 步驟快速安裝教學[/h2]
+[list=1]
+[*] 將範例包內的 [code]data/[/code]、[code]img/[/code]、[code]js/[/code] 直接複製合併到你的 RPG Maker MZ 專案根目錄。
+[*] 開啟「工具 → 插件管理」，[b]依序啟用[/b]：[code]Portrait25DCore[/code]（在上方）→ [code]Portrait25D_MZ[/code]（在下方）。
+[*] 在地圖事件呼叫插件指令 [code]ShowPortrait[/code]（`charId: heroine` / `catgirl`）、[code]SetSpeaker[/code] 與 [code]SetPose[/code]（`pose: poke` 觸發 `> <` 害羞＋飛機耳，`pose: default` 恢復正常）。
+[/list]
+
+[h2]■ AI 輔助開發與授權聲明[/h2]
+程式碼與工具由作者結合 AI 輔助開發並經實機驗證，採 [b]MIT License[/b] 開源；內附貓女與女主角範例圖係改製自 RPG Maker MZ 原生半身像，僅供 RPG Maker MZ 專案與 Steam 工作坊教學示範使用。
+
+============================================================
+[h1][English] RPG Maker MZ Native 2.5D Dynamic Portrait Demo (Catgirl + Heroine)[/h1]
+============================================================
+
+A [b]zero-proprietary-SDK, native PixiJS 5.3.12[/b] 2.5D layered mesh portrait plugin and dual-character tutorial pack (Heroine 8 layers + Catgirl 12 layers), [b]100% compatible with MZ "Deploy -> Encrypt Images" (.png_)[/b].
+
+[h2]■ Features[/h2]
+[list]
+[*] [b]Multi-Slot Presentation[/b]: Left/center/right slots, smooth fade & move tweens, active-speaker highlight & non-speaker dimming.
+[*] [b]Active-Speaker-Only Pointer Tracking[/b]: Only the active highlighted speaker tracks the cursor; dimmed characters remain calmly in idle animation.
+[*] [b]Automatic Window_Message Lip-Sync[/b]: Mouth animates automatically as dialogue text prints.
+[*] [b]Expressive Physics & Shy > < Eyes[/b]: Breathing, blinking, eye-sclera masked gaze, width-preserving hair sway, [b]independent cat-ear twitch + ±25° shy airplane ears[/b], [b]wagging cat tail[/b], [b]dual-cheek Gaussian blush[/b], and [b]> < shy eye swap[/b].
+[*] [b]Save/Load & Encrypted Deploy Ready[/b]: Persists via $gameSystem across Map/Menu/Battle/Save/Load.
+[*] [b]Ultra-Light Footprint (< 2 MB / Character)[/b]: Auto Tight-BBox saves 78%–88% empty pixels. Measured 1024px HD Catgirl (12 layers) = [b]1.44 MB[/b], Heroine (8 layers) = [b]1.87 MB[/b] (RAM < 0.2 MB); optional 512px preset packs under [b]0.5 MB[/b]!
+[/list]
+
+[h2]■ 3-Step Quick Setup[/h2]
+[list=1]
+[*] Copy & merge [code]data/[/code], [code]img/[/code], and [code]js/[/code] from [code]samples/mz_ready_pack/[/code] into your RPG Maker MZ project folder.
+[*] Open Tools -> Plugin Manager and enable [code]Portrait25DCore[/code] (ABOVE) and [code]Portrait25D_MZ[/code] (BELOW).
+[*] Call Plugin Commands [code]ShowPortrait[/code] (`heroine` / `catgirl`), [code]SetSpeaker[/code], and [code]SetPose[/code] (`poke` for `> <` blush + airplane ears, `default` to restore).
+[/list]
+
+[h2]■ AI-Assisted Notice & License[/h2]
+Developed by the author with AI assistance and verified in live MZ builds. Code & tools are [b]MIT Licensed[/b]; bundled Catgirl & Heroine sample art is derived from RPG Maker MZ's native bust portraits solely for RPG Maker MZ & Steam Workshop educational use.
+
+============================================================
+[h1]【日本語】RPG Maker MZ ネイティブ 2.5D 動的立ち絵 2キャラ会話デモ[/h1]
+============================================================
+
+[b]専有 SDK 不要・PixiJS 5.3.12 ネイティブ描画・MZ「画像を暗号化（.png_）」完全対応[/b]の 2.5D レイヤーメッシュ立ち絵プラグイン＆2キャラ学習用サンプル（ヒロイン 8 パーツ＋猫耳少女 12 パーツ）です。
+
+[h2]■ 主な機能[/h2]
+[list]
+[*] [b]マルチスロット会話演出[/b]：左右中央スロット、フェード＆移動イージング、話者ハイライト＆非話者ディム対応。
+[*] [b]話者のみマウス追従[/b]：ハイライト中の話者だけがカーソルを追い、暗転キャラは自然な待機モーションを維持します。
+[*] [b]Window_Message 自動リップシンク[/b]：文字送りに連動して自動で口パクします。
+[*] [b]猫耳・しっぽ物理＆> < 照れ目切り替え[/b]：呼吸・まばたき・視線追従・髪揺れに加え、[b]左右独立の猫耳ピクピク＆±25° イカ耳[/b]、[b]しっぽ揺れ[/b]、[b]両頬赤面シェーダー[/b]、[b]> < 照れ目[/b]を搭載。
+[*] [b]セーブ／ロード＆暗号化ビルド対応[/b]：$gameSystem で状態永続化、マップ／メニュー／戦闘でも安全に復元。
+[*] [b]超軽量サイズ（1 キャラ 2 MB 未満）[/b]：自動 Tight-BBox 切り抜きにより、1024px 高精細の猫耳少女（12 層）は [b]1.44 MB[/b]、ヒロイン（8 層）は [b]1.87 MB[/b]（RAM < 0.2 MB）。512px 超軽量モードなら [b]0.5 MB 未満[/b]に圧縮可能！
+[/list]
+
+[h2]■ 3 ステップ導入手順[/h2]
+[list=1]
+[*] [code]samples/mz_ready_pack/[/code] 内の [code]data/[/code]・[code]img/[/code]・[code]js/[/code] を MZ プロジェクト直下へコピー。
+[*] プラグイン管理で [code]Portrait25DCore[/code]（上）→ [code]Portrait25D_MZ[/code]（下）の順に有効化。
+[*] イベントから [code]ShowPortrait[/code]（`heroine` / `catgirl`）・[code]SetSpeaker[/code]・[code]SetPose[/code]（`poke` で `> <` 照れ＆イカ耳、`default` で復帰）を呼び出すだけで動作します。
+[/list]
+
+[h2]■ AI 支援開発・ライセンス声明[/h2]
+本プラグインは作者が AI 開発ツールの支援を受けて制作し、RPG Maker MZ 実機で検証済みです。コード類は [b]MIT ライセンス[/b]、同梱の猫耳少女・ヒロイン画像は RPG Maker MZ 標準素材派生の学習デモ用です（MZ 利用規約準拠）。

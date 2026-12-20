@@ -105,7 +105,6 @@
       };
 
       this.layers = rigData.layers.map(buildLayerGrid);
-      this._mouthHasShapes = rigData.layers.some((l) => l.kind === "mouth" && l.variants && (l.variants.o || l.variants.a));
       this.layerById = Object.create(null);
       this.totalVerts = 0;
       for (let i = 0; i < this.layers.length; i++) {
@@ -118,10 +117,7 @@
 
       this.state = {
         auto: true,
-        manualLock: false,   // 只鎖頭部角度與視線（姿勢），眨眼和嘴巴照常動
-        expr: "default",
-        mouthShape: "",      // 目前嘴型圖：""=預設, "a","o","e","closed"
-        shapeTimer: 0,
+        manualLock: false,
         talking: false,
         pose: "default",
         hx: 0, hy: 0, hz: 0,
@@ -139,7 +135,7 @@
     }
 
     setLookTarget(nx, ny) {
-      if (this.state.manualLock) return;
+      if (!this.state.auto || this.state.manualLock) return;
       this.state.targetHx = clamp(nx * 10, -10, 10);
       this.state.targetHy = clamp(-ny * 8, -8, 8);
       this.state.targetGx = clamp(nx, -1, 1);
@@ -159,42 +155,18 @@
       const p = String(poseName || "default");
       const s = this.state;
       s.pose = p;
-      // 修正：姿勢只鎖頭與視線，不再凍住眨眼、嘴巴
       s.manualLock = p !== "default";
-      s.auto = true;
+      s.auto = !s.manualLock;
       s.hx = 0; s.hy = 0; s.hz = 0;
       s.gx = 0; s.gy = 0;
-      s.targetHx = 0; s.targetHy = 0; s.targetGx = 0; s.targetGy = 0;
-      s.poke = 0; s.blush = 0;
-      s.forceBlink = p === "blink";
+      s.blink = 0; s.mouth = 0.22; s.poke = 0; s.blush = 0;
       if (p === "turn_l") { s.hx = -10; s.hz = -4; s.gx = -0.8; }
       else if (p === "turn_r") { s.hx = 10; s.hz = 4; s.gx = 0.8; }
       else if (p === "gaze_r") { s.gx = 1.0; s.hx = 3; }
       else if (p === "gaze_dn") { s.gy = 1.0; s.hy = -3; }
-      else if (p === "gaze_l") { s.gx = -1.0; s.hx = -3; }
-      else if (p === "gaze_up") { s.gy = -1.0; s.hy = 4; }
-      else if (p === "nod") { s.hy = -6; }
-      else if (p === "talk") { s.hx = 2; }
-      else if (p === "poke") { s.poke = 14.0; s.blush = 0.9; s.hx = -3; }
-    }
-
-    /** 表情：依 rig.expressions[name] 換各圖層的差分圖（眉、眼、嘴…），可帶 blush。 */
-    setExpression(name) {
-      const s = this.state;
-      s.expr = String(name || "default");
-      const ex = (this.rigData.expressions || {})[s.expr];
-      s.exprBlush = ex && ex.blush ? Number(ex.blush) : 0;
-    }
-
-    /** 這一格每個圖層要用哪張差分圖；沒有差分就回傳 ""。 */
-    variantFor(layer) {
-      const vs = layer.variants;
-      if (!vs) return "";
-      const s = this.state;
-      if (layer.kind === "mouth" && s.mouthShape && vs[s.mouthShape]) return s.mouthShape;
-      const ex = (this.rigData.expressions || {})[s.expr];
-      const v = ex && ex[layer.id];
-      return v && vs[v] ? v : "";
+      else if (p === "blink") { s.blink = 1.0; }
+      else if (p === "talk") { s.mouth = 1.0; s.hx = 2; }
+      else if (p === "poke") { s.poke = 14.0; s.blush = 1.0; s.hx = -6; s.hy = -2; s.hz = -4; s.gx = -0.85; s.gy = 0.35; s.mouth = 0.72; }
     }
 
     update(dtSeconds) {
@@ -210,7 +182,7 @@
       const breath = Math.sin(s.time * 2.0);
       const breathY = breath * 4.0 * sy;
 
-      if (!s.manualLock) {
+      if (s.auto && !s.manualLock) {
         const kHead = Math.min(1, dt * 5.5);
         const kGaze = Math.min(1, dt * 9.0);
         s.hx += (s.targetHx - s.hx) * kHead;
@@ -218,41 +190,21 @@
         s.gx += (s.targetGx - s.gx) * kGaze;
         s.gy += (s.targetGy - s.gy) * kGaze;
         s.hz = s.hx * 0.30 + Math.sin(s.time * 1.1) * 1.2;
-      } else {
-        s.hz = s.hx * 0.30 + Math.sin(s.time * 1.1) * 0.6;
-      }
 
-      // 眨眼：間隔帶一點亂數，姿勢鎖住時也照眨
-      if (s.blinkNext == null) s.blinkNext = s.time + 2 + Math.random() * 3;
-      if (s.forceBlink) s.blink = 1.0;
-      else if (s.time >= s.blinkNext) {
-        const u = (s.time - s.blinkNext) / 0.2;
-        if (u >= 1) { s.blink = 0; s.blinkNext = s.time + 2.2 + Math.random() * 3.6 + (Math.random() < 0.2 ? -1.8 : 0); }
-        else s.blink = Math.sin(u * Math.PI);
-      } else s.blink = 0;
+        const bc = s.time % 4.3;
+        s.blink = (bc > 3.95 && bc < 4.18) ? Math.sin(((bc - 3.95) / 0.23) * Math.PI) : 0.0;
 
-      // 嘴巴：說話時換嘴型圖（a/o/e），沒有差分就用縮放
-      const hasShapes = !!this._mouthHasShapes;
-      if (s.talking) {
-        s.shapeTimer -= dt;
-        if (s.shapeTimer <= 0) {
-          s.shapeTimer = 0.07 + Math.random() * 0.08;
-          const pool = ["a", "o", "e", "a", "closed"];
-          let n = pool[(Math.random() * pool.length) | 0];
-          if (n === s.mouthShape) n = n === "a" ? "o" : "a";
-          s.mouthShape = hasShapes ? n : "";
-          s.mouthTarget = n === "closed" ? 0.25 : n === "a" ? 1.0 : 0.7;
+        if (s.talking) {
+          s.mouth = 0.35 + Math.abs(Math.sin(s.time * 13.5)) * 0.65;
+        } else {
+          s.mouth = 0.22 + Math.max(0, Math.sin(s.time * 2.0) * 0.12);
         }
-        if (hasShapes) s.mouth = 0.6 + (s.mouthTarget || 0.7) * 0.12;
-        else s.mouth = 0.35 + Math.abs(Math.sin(s.time * 13.5)) * 0.65;
-      } else {
-        s.mouthShape = "";
-        s.mouth = hasShapes ? 0.652 : 0.22 + Math.max(0, Math.sin(s.time * 2.0) * 0.12);
       }
 
-      s.poke *= Math.pow(0.03, dt);
-      const blushBase = s.exprBlush || 0;
-      s.blush = blushBase + (s.blush - blushBase) * Math.pow(0.25, dt);
+      if (!s.manualLock) {
+        s.poke *= Math.pow(0.03, dt);
+        s.blush *= Math.pow(0.25, dt);
+      }
 
       const hatTarget = s.hx * 0.65;
       s.hatLagVx += (48.0 * (hatTarget - s.hatLagX) - 6.8 * s.hatLagVx) * dt;
@@ -279,6 +231,11 @@
       const pokeCx = W * this.pivots.cheekPoke[0];
       const pokeCy = H * this.pivots.cheekPoke[1];
       const pokeSigma2 = 2 * (64 * sx) * (64 * sx);
+      const neckLineY = this.pivots.neckLineY !== undefined ? H * this.pivots.neckLineY : headY + H * 0.04;
+      const browCutY = this.pivots.browCutY !== undefined ? H * this.pivots.browCutY : eyeCenterY - H * 0.043;
+      const eyeHalfH = this.pivots.eyeHalfH !== undefined ? H * this.pivots.eyeHalfH : H * 0.042;
+      const blinkDrop = this.pivots.blinkDrop !== undefined ? this.pivots.blinkDrop : 26.0;
+      const irisOffsetY = this.pivots.irisOffsetY !== undefined ? this.pivots.irisOffsetY : (H > W * 1.3 ? -6.0 : 0.0);
 
       const tmpA = this._tmpA;
       const tmpB = this._tmpB;
@@ -289,6 +246,7 @@
       };
 
       const eyesVisible = s.blink < 0.96;
+      const useShyEyes = !!(this.layerById["eyes_shy"] && (s.pose === "poke" || (s.poke > 1.5 && s.blush > 0.4)));
 
       for (let li = 0; li < this.layers.length; li++) {
         const L = this.layers[li];
@@ -297,7 +255,15 @@
         const work = L.workPos;
         const len = base.length;
 
-        L.visible = (k === "sclera" || k === "irises") ? eyesVisible : true;
+        if (k === "eyes_shy") {
+          L.visible = useShyEyes;
+        } else if (k === "sclera" || k === "irises") {
+          L.visible = !useShyEyes && eyesVisible;
+        } else if (k === "lashes") {
+          L.visible = !useShyEyes;
+        } else {
+          L.visible = true;
+        }
         L.blush = (k === "face") ? s.blush : 0.0;
         L.opacity = 1.0;
 
@@ -311,20 +277,40 @@
             const tw = clamp((y - H * 0.56) / (H * 0.42), 0, 1);
             x += Math.sin(s.time * 1.8 - tw * 1.5) * 14.0 * sx * tw;
             y += Math.cos(s.time * 1.5) * 3.0 * sy * tw;
+          } else if (k === "cat_tail") {
+            const tailPx = L.bbox.x + L.bbox.w * 0.12;
+            const tailPy = L.bbox.y + L.bbox.h * 0.88;
+            const span = Math.max(1.0, Math.hypot(L.bbox.w, L.bbox.h));
+            const d = clamp(Math.hypot(x - tailPx, y - tailPy) / span, 0, 1);
+            const env = Math.pow(d, 1.35);
+            const wagRad = (Math.sin(s.time * 2.6 - d * 1.4) * 0.18 + Math.sin(s.time * 5.2 - d * 2.2) * 0.045) * env;
+            rot2D(x, y, tailPx, tailPy, wagRad, tmpA);
+            x = tmpA[0] + bodyDx * 0.35;
+            y = tmpA[1] + bodyDy * 0.35;
+          } else if (k === "cat_ear_left" || k === "cat_ear_right") {
+            const isLeft = k === "cat_ear_left";
+            const earPx = L.bbox.x + L.bbox.w * (isLeft ? 0.72 : 0.28);
+            const earPy = L.bbox.y + L.bbox.h * 0.82;
+            const tc = isLeft ? (s.time % 3.9) : ((s.time + 1.7) % 5.1);
+            const twitch = isLeft
+              ? ((tc > 2.8 && tc < 3.18) ? Math.sin(((tc - 2.8) / 0.38) * Math.PI * 2.0) * 0.16 : 0.0)
+              : ((tc > 3.6 && tc < 4.02) ? Math.sin(((tc - 3.6) / 0.42) * Math.PI * 2.0) * -0.17 : 0.0);
+            const idleRad = (isLeft ? 1 : -1) * Math.sin(s.time * 1.9 + (isLeft ? 0 : 0.5)) * 0.035;
+            const pokeStrength = clamp(s.poke / 14.0, 0, 1);
+            const pokeRad = pokeStrength * (isLeft ? -0.44 : 0.44);
+            const earRad = idleRad + twitch + pokeRad - s.hx * 0.005;
+            rot2D(x, y, earPx, earPy, earRad, tmpA);
+            tmpA[1] += pokeStrength * 14.0 * sy;
+            rot2D(tmpA[0], tmpA[1], headX, headY, headRad, tmpB);
+            x = tmpB[0] + headDx;
+            y = tmpB[1] + headDy;
           } else if (k === "back_hair") {
-            const hw = clamp((y - H * 0.12) / (H * 0.58), 0, 1);
+            const rootY = L.bbox.y + L.bbox.h * 0.14;
+            const spanY = Math.max(1.0, L.bbox.h * 0.86);
+            const hw = clamp((y - rootY) / spanY, 0, 1);
             const env = Math.pow(hw, 1.55);
-            const sway = (Math.sin(s.time * 2.0 - hw * 2.4) * 12.0 + s.hairLagX * 14.0) * sx * env;
+            const sway = (Math.sin(s.time * 2.0 - hw * 2.4) * 10.0 + s.hairLagX * 12.0) * sx * env;
             rot2D(x + sway, y, headX, headY, headRad, tmpA);
-            x = tmpA[0] + headDx;
-            y = tmpA[1] + headDy;
-          } else if (k === "beard") {
-            // 鬍子：跟著頭轉，下巴以下輕輕擺，說話時隨嘴巴開合微動
-            const d = clamp((y - H * this.pivots.mouthCenterY) / (H * 0.22), 0, 1);
-            const env = Math.pow(d, 1.3);
-            x += (Math.sin(s.time * 1.7 - d * 2.0) * 5.0 + s.hairLagX * 8.0) * sx * env;
-            y += (s.mouth - 0.652) * 14.0 * sy * Math.min(1, d * 3);
-            rot2D(x, y, headX, headY, headRad, tmpA);
             x = tmpA[0] + headDx;
             y = tmpA[1] + headDy;
           } else if (k === "twintail") {
@@ -337,29 +323,32 @@
             x = tmpA[0] + headDx;
             y = tmpA[1] + headDy;
           } else if (k === "body") {
-            if (y < H * 0.45) {
-              const gw = clamp((H * 0.45 - y) / (H * 0.11), 0, 1);
+            if (y < neckLineY) {
+              const gw = clamp((neckLineY - y) / (H * 0.11), 0, 1);
               applyBody(x, y, 1.0, tmpA);
               rot2D(x, y, headX, headY, headRad, tmpB);
               x = tmpA[0] * (1 - gw) + (tmpB[0] + headDx) * gw;
               y = tmpA[1] * (1 - gw) + (tmpB[1] + headDy) * gw;
             } else {
-              const isLeftArm = x < W * 0.27 && y > H * 0.48;
-              const isRightArm = x > W * 0.77 && y > H * 0.50;
-              if (isLeftArm || isRightArm) {
-                const wEdge = isLeftArm
-                  ? smoothstep(W * 0.27, W * 0.21, x)
-                  : smoothstep(W * 0.77, W * 0.83, x);
-                const dArm = smoothstep(H * 0.48, H * 0.92, y);
-                const phase = isLeftArm ? 0.0 : 0.7;
-                x += Math.sin(s.time * 1.7 + phase) * 8.0 * sx * dArm * wEdge;
-                y += Math.cos(s.time * 1.7 + phase) * 2.5 * sy * dArm * wEdge;
+              const isTall = H > W * 1.3;
+              if (isTall) {
+                const isLeftArm = x < W * 0.27 && y > H * 0.48;
+                const isRightArm = x > W * 0.77 && y > H * 0.50;
+                if (isLeftArm || isRightArm) {
+                  const wEdge = isLeftArm
+                    ? smoothstep(W * 0.27, W * 0.21, x)
+                    : smoothstep(W * 0.77, W * 0.83, x);
+                  const dArm = smoothstep(H * 0.48, H * 0.92, y);
+                  const phase = isLeftArm ? 0.0 : 0.7;
+                  x += Math.sin(s.time * 1.7 + phase) * 8.0 * sx * dArm * wEdge;
+                  y += Math.cos(s.time * 1.7 + phase) * 2.5 * sy * dArm * wEdge;
+                }
               }
               const sw = clamp((H * 0.98 - y) / (H * 0.55), 0, 1);
               applyBody(x, y, sw, tmpA);
               x = tmpA[0];
               y = tmpA[1];
-              if (y > H * 0.48 && y < H * 0.72) {
+              if (isTall && y > H * 0.48 && y < H * 0.72) {
                 const rw = Math.sin(((y - H * 0.48) / (H * 0.24)) * Math.PI);
                 x += Math.sin(s.time * 2.2 + x * 0.015) * 3.0 * sx * rw;
               }
@@ -367,8 +356,8 @@
           } else if (k === "face") {
             const nx = s.hx / 10.0;
             const ny = s.hy / 8.0;
-            const fx = (x - W * 0.52) / (W * 0.22);
-            const fy = (y - H * 0.28) / (H * 0.14);
+            const fx = (x - headX) / (W * 0.22);
+            const fy = (y - eyeCenterY) / (H * 0.14);
             x += nx * (1.0 - 0.14 * fy * ny) * 6.0 * sx;
             y += -ny * (1.0 - 0.12 * fx * nx) * 5.0 * sy;
             if (s.poke > 0.05) {
@@ -387,17 +376,23 @@
             x = tmpA[0] + headDx;
             y = tmpA[1] + headDy;
           } else if (k === "irises") {
-            x += s.gx * 15.0 * sx;
-            y += (s.gy * 9.0 - 6.0) * sy;
+            x += s.gx * 13.0 * sx;
+            y += (s.gy * 8.0 + irisOffsetY) * sy;
             rot2D(x, y, headX, headY, headRad, tmpA);
             x = tmpA[0] + headDx;
             y = tmpA[1] + headDy;
           } else if (k === "lashes") {
-            if (y > H * 0.215 && y < H * 0.30) {
-              y += (3.0 + s.blink * 26.0) * sy;
-            } else if (y <= H * 0.215) {
-              y += (s.blink * 5.0 - s.hy * 0.5) * sy;
+            if (y > browCutY && y < eyeCenterY + eyeHalfH) {
+              y += (2.0 + s.blink * blinkDrop) * sy;
+            } else if (y <= browCutY) {
+              y += (s.blink * 4.5 - s.hy * 0.5) * sy;
             }
+            rot2D(x, y, headX, headY, headRad, tmpA);
+            x = tmpA[0] + headDx;
+            y = tmpA[1] + headDy;
+          } else if (k === "eyes_shy") {
+            const sq = 1.0 + Math.sin(s.time * 9.0) * 0.035;
+            y = eyeCenterY + (y - eyeCenterY) * sq;
             rot2D(x, y, headX, headY, headRad, tmpA);
             x = tmpA[0] + headDx;
             y = tmpA[1] + headDy;
@@ -408,9 +403,11 @@
             x = tmpA[0] + headDx;
             y = tmpA[1] + headDy;
           } else if (k === "bangs") {
-            const d = clamp((y - H * 0.08) / (H * 0.44), 0, 1);
+            const rootY = L.bbox.y + L.bbox.h * 0.08;
+            const spanY = Math.max(1.0, L.bbox.h * 0.92);
+            const d = clamp((y - rootY) / spanY, 0, 1);
             const env = Math.pow(d, 1.45);
-            const swayX = (Math.sin(s.time * 2.1 - d * 2.1) * 11.5 + Math.sin(s.time * 3.7 - d * 3.4) * 2.2 + s.hairLagX * 16.0) * sx * env;
+            const swayX = (Math.sin(s.time * 2.1 - d * 2.1) * 9.5 + Math.sin(s.time * 3.7 - d * 3.4) * 2.0 + s.hairLagX * 14.0) * sx * env;
             const swayY = -Math.abs(swayX) * 0.08;
             rot2D(x + swayX, y + swayY, headX, headY, headRad, tmpA);
             x = tmpA[0] + headDx;

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0",
+  "id": "heroine",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "filtering": "linear",
+  "premultipliedAlpha": false,
+  "pivots": {
+    "waist": [
+      0.5669,
+      0.92
+    ],
+    "head": [
+      0.5669,
+      0.5575
+    ],
+    "neckLineY": 0.6025,
+    "eyeCenterY": 0.3955,
+    "eyeHalfH": 0.0586,
+    "browCutY": 0.3393,
+    "blinkDrop": 60.9,
+    "irisOffsetY": 0.0,
+    "mouthCenterY": 0.5171,
+    "cheekPoke": [
+      0.6565,
+      0.4105
+    ]
+  },
+  "layers": [
+    {
+      "id": "back_hair",
+      "file": "back_hair.png",
+      "kind": "back_hair",
+      "bbox": {
+        "x": 241,
+        "y": 86,
+        "w": 729,
+        "h": 938
+      },
+      "gridX": 20,
+      "gridY": 24
+    },
+    {
+      "id": "body",
+      "file": "body.png",
+      "kind": "body",
+      "bbox": {
+        "x": 26,
+        "y": 431,
+        "w": 944,
+        "h": 593
+      },
+      "gridX": 18,
+      "gridY": 20
+    },
+    {
+      "id": "face",
+      "file": "face.png",
+      "kind": "face",
+      "bbox": {
+        "x": 372,
+        "y": 89,
+        "w": 417,
+        "h": 502
+      },
+      "gridX": 16,
+      "gridY": 16
+    },
+    {
+      "id": "eye_sclera",
+      "file": "eye_sclera.png",
+      "kind": "sclera",
+      "bbox": {
+        "x": 419,
+        "y": 365,
+        "w": 249,
+        "h": 80
+      },
+      "gridX": 8,
+      "gridY": 6
+    },
+    {
+      "id": "eye_irises",
+      "file": "eye_irises.png",
+      "kind": "irises",
+      "bbox": {
+        "x": 432,
+        "y": 348,
+        "w": 235,
+        "h": 99
+      },
+      "gridX": 8,
+      "gridY": 6,
+      "maskSource": "eye_sclera"
+    },
+    {
+      "id": "eyelashes_brows",
+      "file": "eyelashes_brows.png",
+      "kind": "lashes",
+      "bbox": {
+        "x": 398,
+        "y": 315,
+        "w": 282,
+        "h": 117
+      },
+      "gridX": 10,
+      "gridY": 8
+    },
+    {
+      "id": "mouth",
+      "file": "mouth.png",
+      "kind": "mouth",
+      "bbox": {
+        "x": 505,
+        "y": 500,
+        "w": 88,
+        "h": 59
+      },
+      "gridX": 6,
+      "gridY": 6
+    },
+    {
+      "id": "front_bangs",
+      "file": "front_bangs.png",
+      "kind": "bangs",
+      "bbox": {
+        "x": 333,
+        "y": 86,
+        "w": 437,
+        "h": 627
+      },
+      "gridX": 20,
+      "gridY": 24
+    }
+  ]
+}
